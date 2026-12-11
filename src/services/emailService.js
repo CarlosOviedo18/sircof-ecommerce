@@ -1,5 +1,10 @@
 import nodemailer from 'nodemailer';
-import { clientEmailTemplate, companyEmailTemplate } from '../templates/emailTemplates.js';
+import {
+  clientEmailTemplate,
+  companyEmailTemplate,
+  sinpePendingClientTemplate,
+  sinpeCancelledClientTemplate,
+} from '../templates/emailTemplates.js';
 
 // Configurar transporte de email
 const transporter = nodemailer.createTransport({
@@ -74,3 +79,49 @@ export const sendOrderEmails = async (orderData) => {
     };
   }
 };
+
+// ============================================================
+// SINPE Móvil
+// ============================================================
+
+const sendMail = async ({ to, subject, html }) => {
+  try {
+    await transporter.sendMail({
+      from: `"${process.env.COMPANY_NAME}" <${process.env.EMAIL_USER}>`,
+      to,
+      subject,
+      html,
+    });
+    return true;
+  } catch (error) {
+    console.error(`✗ Error al enviar email "${subject}":`, error.message);
+    return false;
+  }
+};
+
+// Pedido SINPE creado: instrucciones de pago al cliente.
+export const sendSinpeInstructionsEmail = (orderData) =>
+  sendMail({
+    to: orderData.clientEmail,
+    subject: `Pedido #${orderData.orderId} recibido - completa tu SINPE Móvil`,
+    html: sinpePendingClientTemplate(orderData),
+  });
+
+// El cliente tocó "Ya hice el SINPE": recién ahí se avisa a la empresa,
+// para que solo revise el banco cuando hay una transferencia que buscar.
+export const sendSinpeReportedEmail = (orderData) =>
+  sendMail({
+    to: process.env.COMPANY_EMAIL,
+    subject: `SINPE por verificar #${orderData.orderId} - ₡${Number(orderData.total).toLocaleString('es-CR')} - ${orderData.clientName}`,
+    html: companyEmailTemplate({
+      ...orderData,
+      notice: `<strong>El cliente dice que ya hizo el SINPE Móvil.</strong> Buscá en el banco una transferencia con la descripción <strong>${orderData.orderId}</strong> y confirmala en el panel (sección SINPE Móvil).`,
+    }),
+  });
+
+export const sendSinpeCancelledEmail = (orderData) =>
+  sendMail({
+    to: orderData.clientEmail,
+    subject: `Pedido #${orderData.orderId} cancelado`,
+    html: sinpeCancelledClientTemplate(orderData),
+  });

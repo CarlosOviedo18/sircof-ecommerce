@@ -44,10 +44,14 @@
     "confirmPay": "Confirm and Pay",
     "payWithPaypal": "Pay with PayPal",
     "processing": "Processing...",
-    "securePayment": "Secure payment processed by"
+    "securePayment": "Secure payment processed by",
+    "sinpe": "SINPE Móvil",
+    "sinpeDesc": "Bank transfer from your bank, no fees",
+    "continueSinpe": "Continue with SINPE Móvil",
+    "sinpeNote": "We'll show you the number and amount for your SINPE"
   },
   "errors": {
-     "phoneRequired": "The Phone number is required",
+    "phoneRequired": "The Phone number is required",
     "addressRequired": "Address is required",
     "cityRequired": "City is required",
     "postalCodeRequired": "Postal code is required",
@@ -59,7 +63,8 @@
     "packNotForCR": "This pack is available for international shipping only. For orders within Costa Rica, check our individual packages.",
     "packRequiresPaypal": "This order includes the international pack, which can only be paid with PayPal.",
     "stateRequiredUS": "Enter the 2-letter state code (e.g. FL)",
-    "cafeOnlyCR": "Individual coffees ship within Costa Rica only. For international orders, get the Pack of 9."
+    "cafeOnlyCR": "Individual coffees ship within Costa Rica only. For international orders, get the Pack of 9.",
+    "sinpeError": "Error creating the SINPE Móvil order"
   },
   "emptyCart": {
     "title": "Your cart is empty",
@@ -98,5 +103,29 @@
     "tip3": "Contact your bank if the problem persists",
     "tryAgain": "Try Again",
     "backToHome": "Back to Home"
+  },
+  "sinpe": {
+    "pendingTitle": "Order {{reference}} received!",
+    "pendingSubtitle": "Send your SINPE Móvil with these details to complete it",
+    "phone": "SINPE number",
+    "holder": "Account holder",
+    "amount": "Exact amount",
+    "description": "SINPE description",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "whatNext": "What's next?",
+    "whatNextDesc": "We verify your payment manually, usually within a few hours ({{hours}}). We'll email you as soon as it's confirmed.",
+    "verificationHours": "Monday to Saturday, 8 a.m. to 6 p.m.",
+    "statusInAccount": "You can also check the status in My account → My purchases.",
+    "reportButton": "I've sent the SINPE",
+    "expirationNote": "If we don't receive the payment within 24 hours, the order is cancelled automatically.",
+    "verifyingTitle": "We're verifying your payment",
+    "verifyingSubtitle": "We'll email you once it's confirmed. Nothing else to do.",
+    "paidTitle": "Payment confirmed!",
+    "paidSubtitle": "We received your SINPE. We emailed you the order details.",
+    "cancelledTitle": "Order cancelled",
+    "cancelledSubtitle": "This order was cancelled because we didn't receive the payment. If you already paid, contact us.",
+    "notFoundTitle": "We couldn't find the order",
+    "goToAccount": "Go to My account"
   }
 }

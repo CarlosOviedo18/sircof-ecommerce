@@ -71,6 +71,11 @@ export const useAdmin = () => {
   const getOrders = () => request('/orders')
   const updateOrderStatus = (id, status) => request(`/orders/${id}/status`, 'PATCH', { status })
 
+  // ---- SINPE Móvil ----
+  const getSinpeOrders = () => request('/sinpe')
+  const confirmSinpeOrder = (id) => request(`/sinpe/${id}/confirm`, 'POST')
+  const cancelSinpeOrder = (id) => request(`/sinpe/${id}/cancel`, 'POST')
+
   // ---- Usuarios ----
   const getUsers = () => request('/users')
   const updateUserRole = (id, role) => request(`/users/${id}/role`, 'PATCH', { role })
@@ -100,6 +105,9 @@ export const useAdmin = () => {
     deleteCoffee,
     getOrders,
     updateOrderStatus,
+    getSinpeOrders,
+    confirmSinpeOrder,
+    cancelSinpeOrder,
     getUsers,
     updateUserRole,
     deleteUser,

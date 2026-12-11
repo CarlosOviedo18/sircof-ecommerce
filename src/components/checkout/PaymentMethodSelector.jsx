@@ -63,6 +63,43 @@ function PaymentMethodSelector({ selectedMethod, onSelect, paypalOnly = false, p
         </button>
         )}
 
+        {/* Opción SINPE Móvil - transferencia directa, confirmada a mano */}
+        {!paypalOnly && (
+        <button
+          type="button"
+          onClick={() => onSelect('sinpe')}
+          className={`w-full flex items-center gap-4 p-4 rounded-xl border-2 transition-all ${
+            selectedMethod === 'sinpe'
+              ? 'border-coffee bg-coffee/5 shadow-sm'
+              : 'border-gray-200 hover:border-gray-300 bg-white'
+          }`}
+        >
+          {/* Radio indicator */}
+          <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
+            selectedMethod === 'sinpe' ? 'border-coffee' : 'border-gray-300'
+          }`}>
+            {selectedMethod === 'sinpe' && (
+              <div className="w-3 h-3 rounded-full bg-coffee" />
+            )}
+          </div>
+
+          {/* Phone icon */}
+          <div className={`p-2 rounded-lg ${selectedMethod === 'sinpe' ? 'bg-coffee/10' : 'bg-gray-100'}`}>
+            <svg className={`w-6 h-6 ${selectedMethod === 'sinpe' ? 'text-coffee' : 'text-gray-500'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </div>
+
+          {/* Info */}
+          <div className="flex-1 text-left">
+            <p className={`font-semibold ${selectedMethod === 'sinpe' ? 'text-gray-800' : 'text-gray-700'}`}>
+              {t('payment.sinpe')}
+            </p>
+            <p className="text-xs text-gray-500">{t('payment.sinpeDesc')}</p>
+          </div>
+        </button>
+        )}
+
         {/* Opción PayPal */}
         <button
           type="button"

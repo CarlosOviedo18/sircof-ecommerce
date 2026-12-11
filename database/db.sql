@@ -104,7 +104,7 @@ CREATE TABLE IF NOT EXISTS orders (
   subtotal DECIMAL(10,2) NOT NULL DEFAULT 0,
   shipping_cost DECIMAL(10,2) NOT NULL DEFAULT 0,
   status ENUM('pending','paid','cancelled') DEFAULT 'pending',
-  payment_method ENUM('tilopay','paypal') DEFAULT 'tilopay',
+  payment_method ENUM('tilopay','paypal','sinpe') DEFAULT 'tilopay',
   tilopay_reference VARCHAR(255) DEFAULT NULL,
   tilopay_order_number VARCHAR(255) DEFAULT NULL,
   phone VARCHAR(20) DEFAULT NULL,
@@ -114,6 +114,8 @@ CREATE TABLE IF NOT EXISTS orders (
   postal_code VARCHAR(20) DEFAULT NULL,
   country VARCHAR(100) DEFAULT NULL,
   country_code VARCHAR(2) DEFAULT NULL,
+  customer_reported_at DATETIME DEFAULT NULL,
+  confirmed_at DATETIME DEFAULT NULL,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT fk_orders_user
     FOREIGN KEY (user_id)
@@ -216,7 +218,9 @@ SET FOREIGN_KEY_CHECKS = 1;
 
 
 INSERT IGNORE INTO settings (setting_key, setting_value, description) VALUES
-('shipping_cost', '3700.00', 'Costo fijo de envio en CRC');
+('shipping_cost', '3700.00', 'Costo fijo de envio en CRC'),
+('sinpe_phone', '88613532', 'Número de SINPE Móvil que recibe los pagos'),
+('sinpe_holder', 'Marcos Oviedo Rojas', 'Titular del número de SINPE Móvil');
 
 
 -- Pack de 9 paquetes Premium, envio internacional incluido en el precio.

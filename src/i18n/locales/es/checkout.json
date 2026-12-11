@@ -44,7 +44,11 @@
     "confirmPay": "Confirmar y Pagar",
     "payWithPaypal": "Pagar con PayPal",
     "processing": "Procesando...",
-    "securePayment": "Pago seguro procesado por"
+    "securePayment": "Pago seguro procesado por",
+    "sinpe": "SINPE Móvil",
+    "sinpeDesc": "Transferencia desde tu banco, sin comisión",
+    "continueSinpe": "Continuar con SINPE Móvil",
+    "sinpeNote": "Te mostraremos el número y el monto para hacer el SINPE"
   },
   "errors": {
     "phoneRequired": "El numero celular es requerido",
@@ -59,7 +63,8 @@
     "packNotForCR": "Este pack está disponible únicamente para envíos internacionales. Para pedidos dentro del país, revisá nuestros paquetes individuales.",
     "packRequiresPaypal": "Este pedido incluye el pack internacional, que solo se puede pagar con PayPal.",
     "stateRequiredUS": "Ingresá el estado con 2 letras (ej: FL)",
-    "cafeOnlyCR": "Los cafés individuales se envían solo dentro de Costa Rica. Para pedidos internacionales, pedí el Pack de 9."
+    "cafeOnlyCR": "Los cafés individuales se envían solo dentro de Costa Rica. Para pedidos internacionales, pedí el Pack de 9.",
+    "sinpeError": "Error al crear el pedido con SINPE Móvil"
   },
   "emptyCart": {
     "title": "Tu carrito está vacío",
@@ -98,5 +103,29 @@
     "tip3": "Contacta con tu banco si el problema persiste",
     "tryAgain": "Intentar Nuevamente",
     "backToHome": "Volver al Inicio"
+  },
+  "sinpe": {
+    "pendingTitle": "¡Pedido {{reference}} recibido!",
+    "pendingSubtitle": "Haz tu SINPE Móvil con estos datos para completarlo",
+    "phone": "Número SINPE",
+    "holder": "A nombre de",
+    "amount": "Monto exacto",
+    "description": "Descripción del SINPE",
+    "copy": "Copiar",
+    "copied": "¡Copiado!",
+    "whatNext": "¿Qué sigue?",
+    "whatNextDesc": "Verificamos tu pago manualmente, normalmente en pocas horas ({{hours}}). Te enviaremos un correo apenas lo confirmemos.",
+    "verificationHours": "lunes a sábado, de 8 a.m. a 6 p.m.",
+    "statusInAccount": "También puedes ver el estado en Mi cuenta → Mis compras.",
+    "reportButton": "Ya hice el SINPE",
+    "expirationNote": "Si no recibimos el pago en 24 horas, el pedido se cancela automáticamente.",
+    "verifyingTitle": "Estamos verificando tu pago",
+    "verifyingSubtitle": "Te avisaremos por correo cuando esté confirmado. No necesitas hacer nada más.",
+    "paidTitle": "¡Pago confirmado!",
+    "paidSubtitle": "Recibimos tu SINPE. Te enviamos un correo con los detalles del pedido.",
+    "cancelledTitle": "Pedido cancelado",
+    "cancelledSubtitle": "Este pedido se canceló porque no recibimos el pago. Si ya pagaste, contáctanos.",
+    "notFoundTitle": "No encontramos el pedido",
+    "goToAccount": "Ir a Mi cuenta"
   }
 }

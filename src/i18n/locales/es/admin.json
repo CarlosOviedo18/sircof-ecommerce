@@ -9,7 +9,8 @@
     "contacts": "Contactos",
     "viewStore": "Ver tienda",
     "logout": "Cerrar sesión",
-    "coffees": "Cafés"
+    "coffees": "Cafés",
+    "sinpe": "SINPE Móvil"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -112,7 +113,8 @@
     "noOrders": "No hay órdenes",
     "noOrdersWithStatus": "No hay órdenes con estado \"{{status}}\"",
     "statusUpdated": "Orden #{{id}} actualizada a \"{{status}}\"",
-    "shippingAddress": "Dirección de envío"
+    "shippingAddress": "Dirección de envío",
+    "sinpeManagedHint": "Este pedido se confirma desde la sección SINPE Móvil"
   },
   "users": {
     "title": "Usuarios",
@@ -186,5 +188,24 @@
     "saved": "Café guardado",
     "deleted": "Café eliminado",
     "confirmDelete": "¿Eliminar el café \"{{name}}\"?"
+  },
+  "sinpe": {
+    "title": "SINPE Móvil",
+    "subtitle": "Confirmá cada pago cuando lo veas en el banco",
+    "refresh": "Actualizar",
+    "pendingCount_one": "{{count}} pago por verificar",
+    "pendingCount_other": "{{count}} pagos por verificar",
+    "noPending": "No hay pagos por verificar",
+    "reported": "El cliente dice que ya pagó",
+    "notReported": "Sin aviso del cliente",
+    "confirm": "Confirmar pago",
+    "cancel": "Cancelar",
+    "confirmPrompt": "¿Confirmar el pago de {{reference}} por {{total}}?\n\nHacelo solo si ya viste el SINPE en el banco. Al cliente le llegará el correo de confirmación.",
+    "cancelPrompt": "¿Cancelar el pedido {{reference}}?\n\nAl cliente le llegará un correo avisando que no recibimos el pago.",
+    "confirmed": "Pago de {{reference}} confirmado. Se envió el correo al cliente.",
+    "cancelled": "Pedido {{reference}} cancelado.",
+    "recent": "Últimos resueltos",
+    "statusPaid": "Pagado",
+    "statusCancelled": "Cancelado"
   }
 }

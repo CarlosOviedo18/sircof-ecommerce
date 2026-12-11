@@ -43,7 +43,9 @@
     "status": {
       "completed": "Entregado",
       "pending": "Pendiente",
-      "inTransit": "En tránsito"
+      "inTransit": "En tránsito",
+      "sinpeVerifying": "Pendiente de verificación",
+      "cancelled": "Cancelado"
     }
   }
 }
