@@ -7,7 +7,8 @@ const POLL_INTERVAL = 30000
 export const useAdminNotifications = () => {
   const [notifications, setNotifications] = useState({
     pendingOrders: 0,
-    unreadContacts: 0
+    unreadContacts: 0,
+    pendingSinpe: 0
   })
 
   const fetchNotifications = useCallback(async () => {

@@ -1769,4 +1769,3 @@ Este e-commerce es un proyecto **bien estructurado** que demuestra:
 - Escalabilidad (monorepo → microservicios)
 - Manejo de errores y edge cases
 
-¡Mucho éxito en tu entrevista! 🚀

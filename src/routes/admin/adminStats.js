@@ -62,10 +62,13 @@ router.get('/notifications', protectAdmin, async (req, res) => {
     const [[{ unreadContacts }]] = await pool.query(
       'SELECT COUNT(*) as unreadContacts FROM contacts'
     )
+    const [[{ pendingSinpe }]] = await pool.query(
+      "SELECT COUNT(*) as pendingSinpe FROM orders WHERE payment_method = 'sinpe' AND status = 'pending'"
+    )
 
     res.json({
       success: true,
-      notifications: { pendingOrders, unreadContacts }
+      notifications: { pendingOrders, unreadContacts, pendingSinpe }
     })
   } catch (error) {
     console.error('Error en GET /admin/stats/notifications:', error)

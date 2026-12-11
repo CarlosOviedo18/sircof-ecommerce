@@ -63,6 +63,9 @@ export const API_CONFIG = {
     PAYMENT_CONFIRM: '/api/payment/confirm',
     PAYPAL_CREATE_ORDER: '/api/paypal/create-order',
     PAYPAL_CAPTURE_ORDER: '/api/paypal/capture-order',
+    SINPE_CREATE_ORDER: '/api/sinpe/orders',
+    SINPE_ORDER: '/api/sinpe/orders/:id',
+    SINPE_REPORT_PAYMENT: '/api/sinpe/orders/:id/reported',
 
     // ====== SETTINGS ======
     SETTINGS_SHIPPING: '/api/settings/shipping',

@@ -5,6 +5,7 @@ import { useAuthContext } from "../../context/AuthContext";
 import { useAuth } from "../../hooks/auth/useAuth";
 import { usePurchases } from "../../hooks/orders/useOrders";
 import { useUserProfile } from "../../hooks/user/useUserProfile";
+import { SINPE_METHOD } from "../../shared/sinpe";
 
 function UserSettings() {
   const navigate = useNavigate();
@@ -98,6 +99,18 @@ function UserSettings() {
       month: 'long',
       day: 'numeric'
     });
+  };
+
+  // Un SINPE pendiente no espera al cliente sino a la verificación manual.
+  const purchaseStatusLabel = (purchase) => {
+    if (purchase.status === "pending") {
+      return purchase.payment_method === SINPE_METHOD
+        ? t('purchases.status.sinpeVerifying')
+        : t('purchases.status.pending');
+    }
+    if (purchase.status === "completed") return t('purchases.status.completed');
+    if (purchase.status === "cancelled") return t('purchases.status.cancelled');
+    return t('purchases.status.inTransit');
   };
 
   return (
@@ -275,13 +288,15 @@ function UserSettings() {
                           <p className="text-gray-600 text-sm">{formatDate(purchase.created_at)}</p>
                         </div>
                         <span className={`px-3 py-1 rounded-full text-sm font-semibold ${
-                          purchase.status === "completed" 
+                          purchase.status === "completed"
                             ? "bg-green-100 text-green-700"
                             : purchase.status === "pending"
                             ? "bg-yellow-100 text-yellow-700"
+                            : purchase.status === "cancelled"
+                            ? "bg-red-100 text-red-700"
                             : "bg-blue-100 text-blue-700"
                         }`}>
-                          {purchase.status === "completed" ? t('purchases.status.completed') : purchase.status === "pending" ? t('purchases.status.pending') : t('purchases.status.inTransit')}
+                          {purchaseStatusLabel(purchase)}
                         </span>
                       </div>
                       <div className="mb-3">

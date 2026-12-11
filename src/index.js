@@ -18,6 +18,8 @@ import userSettingsRoutes from './routes/user/userSettings.js';
 import cartRoutes from './routes/cart/cart.js';
 import paymentRoutes from './routes/payment/payment.js';
 import paypalRoutes from './routes/payment/paypal.js';
+import sinpeRoutes from './routes/payment/sinpe.js';
+import { expireStaleSinpeOrders } from './services/sinpeService.js';
 import ordersRoutes from './routes/orders/orders.js';
 import contactFormRoutes from './routes/contact/contactForm.js';
 import settingsRoutes from './routes/settings/settings.js';
@@ -118,6 +120,7 @@ app.use('/api/users', usersRoutes);
 app.use('/api/cart', cartRoutes);
 app.use('/api/payment', paymentRoutes);
 app.use('/api/paypal', paypalRoutes);
+app.use('/api/sinpe', sinpeRoutes);
 // (se quitó el montaje accidental de usersRoutes bajo /api/logout: el logout
 //  real es /api/auth/logout; ese alias solo re-exponía /profile y /purchases)
 app.use('/api/orders', ordersRoutes);
@@ -168,3 +171,9 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Servidor ejecutándose en http://localhost:${PORT}`);
 });
+
+// Cancela los pedidos SINPE sin pagar pasadas 24 h. Revisar cada 30 min
+// alcanza: el plazo no necesita precisión al minuto.
+const SINPE_EXPIRATION_CHECK_MS = 30 * 60 * 1000;
+expireStaleSinpeOrders();
+setInterval(expireStaleSinpeOrders, SINPE_EXPIRATION_CHECK_MS);

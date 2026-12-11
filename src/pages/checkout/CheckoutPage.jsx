@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useCart } from '../../hooks/cart/useCart'
 import { usePayment } from '../../hooks/payment/usePayment'
 import { usePayPalPayment } from '../../hooks/payment/usePayPalPayment'
+import { useSinpePayment } from '../../hooks/payment/useSinpePayment'
 import { useShippingCost } from '../../hooks/settings/useShippingCost'
 import { useAuthContext } from '../../context/AuthContext'
 import OrderSummary from '../../components/checkout/OrderSummary'
@@ -11,9 +12,10 @@ import CheckoutShippingForm from '../../components/checkout/CheckoutShippingForm
 import PaymentMethodSelector from '../../components/checkout/PaymentMethodSelector'
 
 function CheckoutPage() {
-  const { cartItems, loading: cartLoading, refetchCart } = useCart()
+  const { cartItems, loading: cartLoading, refetchCart, clearCart } = useCart()
   const { processPayment, loading: paymentLoading, error: paymentError } = usePayment()
   const { createPayPalOrder, loading: paypalLoading, error: paypalError } = usePayPalPayment()
+  const { createSinpeOrder, loading: sinpeLoading, error: sinpeError } = useSinpePayment()
   const { shippingCost, loading: shippingLoading } = useShippingCost()
   const { user } = useAuthContext()
   const navigate = useNavigate()
@@ -105,19 +107,21 @@ function CheckoutPage() {
 
     setFormError('')
 
+    const paymentData = {
+      cartItems,
+      amount: total,
+      phone: shippingData.phone.replace(/\s/g, ''),
+      address: shippingData.address,
+      city: shippingData.city,
+      state: shippingData.state.trim().toUpperCase(),
+      postal_code: shippingData.postalCode,
+      country: shippingData.country,
+      country_code: shippingData.countryCode
+    }
+
     if (metodoActivo === 'tilopay') {
       try {
-        const result = await processPayment({
-          cartItems,
-          amount: total,
-          phone: shippingData.phone.replace(/\s/g, ''),
-          address: shippingData.address,
-          city: shippingData.city,
-          state: shippingData.state.trim().toUpperCase(),
-          postal_code: shippingData.postalCode,
-          country: shippingData.country,
-          country_code: shippingData.countryCode
-        })
+        const result = await processPayment(paymentData)
 
         if (result.paymentUrl) {
           window.location.href = result.paymentUrl
@@ -130,17 +134,7 @@ function CheckoutPage() {
       }
     } else if (metodoActivo === 'paypal') {
       try {
-        const result = await createPayPalOrder({
-          cartItems,
-          amount: total,
-          phone: shippingData.phone.replace(/\s/g, ''),
-          address: shippingData.address,
-          city: shippingData.city,
-          state: shippingData.state.trim().toUpperCase(),
-          postal_code: shippingData.postalCode,
-          country: shippingData.country,
-          country_code: shippingData.countryCode
-        })
+        const result = await createPayPalOrder(paymentData)
 
         if (result.paymentUrl) {
           window.location.href = result.paymentUrl
@@ -151,11 +145,23 @@ function CheckoutPage() {
         console.error('Error al procesar pago PayPal:', error.message)
         setFormError(error.message || t('errors.paypalError'))
       }
+    } else if (metodoActivo === 'sinpe') {
+      try {
+        const result = await createSinpeOrder(paymentData)
+        // El servidor ya vació el carrito; esto sincroniza el estado local.
+        // Primero se navega para no mostrar el aviso de "carrito vacío".
+        navigate(`/checkout/sinpe/${result.orderId}`)
+        clearCart()
+      } catch (error) {
+        console.error('Error al crear pedido SINPE:', error.message)
+        setFormError(error.message || t('errors.sinpeError'))
+      }
     }
   }
 
-  const isProcessing = paymentLoading || paypalLoading
-  const activePaymentError = metodoActivo === 'paypal' ? paypalError : paymentError
+  const isProcessing = paymentLoading || paypalLoading || sinpeLoading
+  const PAYMENT_ERRORS = { tilopay: paymentError, paypal: paypalError, sinpe: sinpeError }
+  const activePaymentError = PAYMENT_ERRORS[metodoActivo]
 
   // Estado de carga
   if (cartLoading) {
@@ -263,6 +269,13 @@ function CheckoutPage() {
                   </svg>
                   {t('payment.payWithPaypal')} — ₡{total.toLocaleString('es-CR')}
                 </>
+              ) : metodoActivo === 'sinpe' ? (
+                <>
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                  {t('payment.continueSinpe')} — ₡{total.toLocaleString('es-CR')}
+                </>
               ) : (
                 <>
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -278,7 +291,9 @@ function CheckoutPage() {
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
-              {t('payment.securePayment')} {metodoActivo === 'paypal' ? 'PayPal' : 'Tilopay'}
+              {metodoActivo === 'sinpe'
+                ? t('payment.sinpeNote')
+                : `${t('payment.securePayment')} ${metodoActivo === 'paypal' ? 'PayPal' : 'Tilopay'}`}
             </p>
           </div>
         </div>

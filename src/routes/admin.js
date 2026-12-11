@@ -6,6 +6,7 @@ import ordersRoutes from './admin/adminOrders.js'
 import usersRoutes from './admin/adminUsers.js'
 import contactsRoutes from './admin/adminContacts.js'
 import settingsRoutes from './admin/adminSettings.js'
+import sinpeRoutes from './admin/adminSinpe.js'
 
 const router = Router()
 
@@ -17,5 +18,6 @@ router.use('/orders', ordersRoutes)
 router.use('/users', usersRoutes)
 router.use('/contacts', contactsRoutes)
 router.use('/settings', settingsRoutes)
+router.use('/sinpe', sinpeRoutes)
 
 export default router

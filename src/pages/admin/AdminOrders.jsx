@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAdmin } from '../../hooks/admin/useAdmin'
+import { SINPE_METHOD } from '../../shared/sinpe'
 
 const STATUS_CONFIG = {
   pending: { bg: 'bg-yellow-100', text: 'text-yellow-800', dot: 'bg-yellow-500' },
@@ -202,7 +203,8 @@ function AdminOrders() {
                 <select
                   value={order.status}
                   onChange={(e) => handleStatusChange(order.id, e.target.value)}
-                  disabled={loading}
+                  disabled={loading || order.payment_method === SINPE_METHOD}
+                  title={order.payment_method === SINPE_METHOD ? t('orders.sinpeManagedHint') : undefined}
                   className="text-xs border border-gray-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-amber-500 disabled:opacity-50"
                 >
                   <option value="pending">{t('orders.statusPending')}</option>
@@ -271,7 +273,8 @@ function AdminOrders() {
                     <select
                       value={order.status}
                       onChange={(e) => handleStatusChange(order.id, e.target.value)}
-                      disabled={loading}
+                      disabled={loading || order.payment_method === SINPE_METHOD}
+                  title={order.payment_method === SINPE_METHOD ? t('orders.sinpeManagedHint') : undefined}
                       className="text-sm border border-gray-300 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent disabled:opacity-50"
                     >
                       <option value="pending">{t('orders.statusPending')}</option>

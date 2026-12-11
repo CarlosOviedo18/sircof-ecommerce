@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import pool from '../../database.js'
 import { protectAdmin } from '../../middleware/adminAuth.js'
+import { SINPE_METHOD } from '../../shared/sinpe.js'
 
 const router = Router()
 
@@ -71,14 +72,22 @@ router.patch('/:id/status', protectAdmin, async (req, res) => {
       })
     }
 
-    const [result] = await pool.query(
-      'UPDATE orders SET status = ? WHERE id = ?',
-      [status, id]
-    )
+    const [[order]] = await pool.query('SELECT payment_method FROM orders WHERE id = ?', [id])
 
-    if (result.affectedRows === 0) {
+    if (!order) {
       return res.status(404).json({ success: false, message: 'Orden no encontrada' })
     }
+
+    // Este cambio solo reescribe el estado. Confirmar un SINPE también
+    // descuenta stock y envía los correos, y eso vive en /admin/sinpe.
+    if (order.payment_method === SINPE_METHOD) {
+      return res.status(409).json({
+        success: false,
+        message: 'Los pedidos SINPE se confirman o cancelan desde la sección SINPE Móvil'
+      })
+    }
+
+    await pool.query('UPDATE orders SET status = ? WHERE id = ?', [status, id])
 
     res.json({ success: true, message: `Estado de orden #${id} actualizado a "${status}"` })
   } catch (error) {

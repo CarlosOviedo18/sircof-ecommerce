@@ -27,6 +27,9 @@ const CheckoutPage = lazy(
 const CheckoutSuccess = lazy(
   () => import("./pages/checkout/CheckoutSuccess.jsx"),
 );
+const SinpeInstructions = lazy(
+  () => import("./pages/checkout/SinpeInstructions.jsx"),
+);
 const UserSettings = lazy(() => import("./pages/user/UserSettings.jsx"));
 const ContactUs = lazy(() => import("./pages/contact/ContactUs.jsx"));
 const Galery = lazy(() => import("./pages/content/Galery.jsx"));
@@ -44,6 +47,7 @@ const AdminCoffees = lazy(() => import("./pages/admin/AdminCoffees.jsx"));
 const AdminOrders = lazy(() => import("./pages/admin/AdminOrders.jsx"));
 const AdminUsers = lazy(() => import("./pages/admin/AdminUsers.jsx"));
 const AdminContacts = lazy(() => import("./pages/admin/AdminContacts.jsx"));
+const AdminSinpe = lazy(() => import("./pages/admin/AdminSinpe.jsx"));
 
 // Loader mientras cargan las páginas
 const PageLoader = () => (
@@ -225,6 +229,20 @@ function App() {
             }
           />
 
+          {/* Instrucciones de pago por SINPE Móvil */}
+          <Route
+            path="/checkout/sinpe/:orderId"
+            element={
+              <PageAnimated>
+                <>
+                  <SecondNavigation />
+                  <SinpeInstructions />
+                  <Footer />
+                </>
+              </PageAnimated>
+            }
+          />
+
           {/* Panel de Administración */}
           <Route
             path="/admin"
@@ -238,6 +256,7 @@ function App() {
             <Route path="coffees" element={<AdminCoffees />} />
             <Route path="products" element={<AdminProducts />} />
             <Route path="orders" element={<AdminOrders />} />
+            <Route path="sinpe" element={<AdminSinpe />} />
             <Route path="users" element={<AdminUsers />} />
             <Route path="contacts" element={<AdminContacts />} />
           </Route>

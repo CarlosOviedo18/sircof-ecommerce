@@ -132,8 +132,9 @@ export const clientEmailTemplate = (orderData) => {
   `;
 };
 
+// `notice` (opcional): aviso destacado arriba del pedido, p. ej. "SINPE pendiente".
 export const companyEmailTemplate = (orderData) => {
-  const { orderId, products, total, subtotal = null, shippingCost = 0, clientName, clientEmail, clientPhone } = orderData;
+  const { orderId, products, total, subtotal = null, shippingCost = 0, clientName, clientEmail, clientPhone, notice = '' } = orderData;
 
   const productsHTML = products
     .map(
@@ -170,8 +171,9 @@ export const companyEmailTemplate = (orderData) => {
           <h1>NUEVO PEDIDO RECIBIDO</h1>
         </div>
         <div class="content">
+          ${notice ? `<div style="padding: 12px; background: #fff8e1; border-left: 4px solid #f59e0b; margin-bottom: 16px;">${notice}</div>` : ''}
           <p><strong>ID del Pedido:</strong> #${orderId}</p>
-          
+
           <div class="client-info">
             <h3>Información del Cliente</h3>
             <p><strong>Nombre:</strong> ${clientName}</p>
@@ -216,3 +218,58 @@ export const companyEmailTemplate = (orderData) => {
     </html>
   `;
 };
+
+// ============================================================
+// SINPE Móvil
+// ============================================================
+
+// Envoltorio común de los correos de SINPE al cliente.
+const sinpeLayout = (title, body) => `
+  <!DOCTYPE html>
+  <html>
+  <head><meta charset="UTF-8"></head>
+  <body style="font-family: Arial, sans-serif; color: #333;">
+    <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+      <div style="background-color: #8B4513; color: white; padding: 20px; text-align: center; border-radius: 5px;">
+        <h1 style="margin: 0;">${title}</h1>
+      </div>
+      <div style="padding: 20px;">
+        ${body}
+        <p>Saludos,<br><strong>El Equipo de Sircof</strong></p>
+      </div>
+      <div style="text-align: center; color: #999; font-size: 12px; padding: 20px; border-top: 1px solid #ddd;">
+        <p>Este es un correo automático. Por favor no responder a este mensaje.</p>
+      </div>
+    </div>
+  </body>
+  </html>
+`;
+
+// Pedido creado: instrucciones para hacer el SINPE.
+export const sinpePendingClientTemplate = ({ orderId, total, clientName, sinpePhone, sinpeHolder, verificationHours }) =>
+  sinpeLayout(
+    'Pedido recibido',
+    `
+      <p>Hola <strong>${clientName}</strong>,</p>
+      <p>Recibimos tu pedido <strong>#${orderId}</strong>. Para completarlo, haz tu SINPE Móvil con estos datos:</p>
+      <div style="background: #f7f7f7; border-left: 4px solid #8B4513; padding: 16px; margin: 20px 0;">
+        <p style="margin: 4px 0;"><strong>Número:</strong> ${sinpePhone}</p>
+        <p style="margin: 4px 0;"><strong>A nombre de:</strong> ${sinpeHolder}</p>
+        <p style="margin: 4px 0;"><strong>Monto exacto:</strong> ${formatCRC(total)}</p>
+        <p style="margin: 4px 0;"><strong>Descripción:</strong> ${orderId}</p>
+      </div>
+      <p>Verificamos los pagos manualmente (${verificationHours}). Te escribiremos apenas lo confirmemos.</p>
+      <p style="color: #666; font-size: 13px;">Si no recibimos el pago en 24 horas, el pedido se cancela automáticamente.</p>
+    `,
+  );
+
+// Pedido cancelado por falta de pago.
+export const sinpeCancelledClientTemplate = ({ orderId, clientName }) =>
+  sinpeLayout(
+    'Pedido cancelado',
+    `
+      <p>Hola <strong>${clientName}</strong>,</p>
+      <p>Tu pedido <strong>#${orderId}</strong> se canceló porque no recibimos el pago por SINPE Móvil.</p>
+      <p>Si ya hiciste el pago, contáctanos y lo resolvemos.</p>
+    `,
+  );

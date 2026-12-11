@@ -9,7 +9,8 @@
     "contacts": "Contacts",
     "viewStore": "View store",
     "logout": "Log out",
-    "coffees": "Coffees"
+    "coffees": "Coffees",
+    "sinpe": "SINPE Móvil"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -112,7 +113,8 @@
     "noOrders": "No orders",
     "noOrdersWithStatus": "No orders with status \"{{status}}\"",
     "statusUpdated": "Order #{{id}} updated to \"{{status}}\"",
-    "shippingAddress": "Shipping address"
+    "shippingAddress": "Shipping address",
+    "sinpeManagedHint": "This order is confirmed from the SINPE Móvil section"
   },
   "users": {
     "title": "Users",
@@ -186,5 +188,24 @@
     "saved": "Coffee saved",
     "deleted": "Coffee deleted",
     "confirmDelete": "Delete the coffee \"{{name}}\"?"
+  },
+  "sinpe": {
+    "title": "SINPE Móvil",
+    "subtitle": "Confirm each payment once you see it in the bank",
+    "refresh": "Refresh",
+    "pendingCount_one": "{{count}} payment to verify",
+    "pendingCount_other": "{{count}} payments to verify",
+    "noPending": "No payments to verify",
+    "reported": "Customer says they paid",
+    "notReported": "No notice from customer",
+    "confirm": "Confirm payment",
+    "cancel": "Cancel",
+    "confirmPrompt": "Confirm payment of {{reference}} for {{total}}?\n\nOnly do this if you already saw the SINPE in the bank. The customer will get the confirmation email.",
+    "cancelPrompt": "Cancel order {{reference}}?\n\nThe customer will get an email saying we didn't receive the payment.",
+    "confirmed": "Payment for {{reference}} confirmed. The customer was emailed.",
+    "cancelled": "Order {{reference}} cancelled.",
+    "recent": "Recently resolved",
+    "statusPaid": "Paid",
+    "statusCancelled": "Cancelled"
   }
 }

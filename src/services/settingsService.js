@@ -93,6 +93,18 @@ export const getPackProductId = async () => {
   }
 };
 
+// Cuenta destino de SINPE Móvil. null si falta en settings (migración
+// 003_sinpe.sql sin correr): la ruta de SINPE se niega a crear pedidos
+// antes que mostrarle al cliente un número vacío.
+export const getSinpeAccount = async () => {
+  const settings = await getSettings();
+  const phone = String(settings.sinpe_phone ?? '').trim();
+  const holder = String(settings.sinpe_holder ?? '').trim();
+
+  if (!phone || !holder) return null;
+  return { phone, holder };
+};
+
 // Invalida el cache. Para cuando exista un endpoint de admin que edite settings.
 export const clearSettingsCache = () => {
   cache = null;

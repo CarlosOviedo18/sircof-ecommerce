@@ -15,8 +15,8 @@ router.get('/orders', protectRoute, async (req, res) => {
     const userId = req.user.id
 
     const [orders] = await pool.query(
-      `SELECT o.id, o.total, o.status, o.created_at 
-       FROM orders o 
+      `SELECT o.id, o.total, o.status, o.payment_method, o.created_at
+       FROM orders o
        WHERE o.user_id = ? 
        ORDER BY o.created_at DESC`,
       [userId]
